@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Form</title>
+      <title>Register Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">MySite</div>
+            <nav class="nav">
+                <a href="home.html">Products</a>
+                <a href="home.html">Cart</a>
+            </nav>
+        </header>
+
+        <div class="card">
+            <form class="register" action="/register" method="post">
+                <div>
+                    <h1>Register now</h1>
+                    <p class="lead muted">Create your account to access exclusive features.</p>
+                </div>
+
+                <div>
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+
+                <div>
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="actions">
+                    <input type="submit" class="btn btn-primary" value="Register">
+                    <input type="reset" class="btn btn-ghost" value="Reset">
+                    <a href="home.html" class="btn btn-ghost">Go to Home</a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+    </div>
+    
+
+    <script>
+    document.querySelector('form.register').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const data = { username, email, createdAt: new Date().toISOString() };
+        localStorage.setItem('registration', JSON.stringify(data));
+        // انتقل إلى صفحة المنتجات بعد الحفظ
+        window.location.href = 'home.html';
+    });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #baa5a5;
+            margin: 0;
+            padding: 15px;
+        }
+    </style>
+    <button>Pay with PayPal</button>
+    <button onclick="checkout()">Checkout</button>
+    <script>
+function checkout() {
+    alert("تم استلام طلبك بنجاح ✅\nسنتواصل معك قريبًا");
+    localStorage.removeItem("cart");
+    window.location.href = "home.html";
+}
+</script>
+
+
+</body>
+</html>

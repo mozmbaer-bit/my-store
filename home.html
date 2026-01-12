@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container center-stage">
+        <h1 class="title center">Our Products</h1>
+        <div id="greeting" class="muted center" aria-live="polite"></div>
+        <div class="navbar">
+    <h2 class="logo">MyStore</h2>
+    <div class="links">
+        <a href="#">Products</a>
+        <a href="#">Cart</a>
+        <a href="#" id="logout">Logout</a>
+    </div>
+    </div>
+
+    <!-- سلة المشتريات -->
+    <div class="cart">
+        🛒 Cart: <span id="count">0</span> items |
+        Total: $<span id="total">0</span>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product One</h3>
+            <p class="price">10</p>
+            <button onclick="addToCart('Product One', 10)">Add to Cart</button>
+
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product Two</h3>
+            <p class="price">20</p>
+            <button onclick="addToCart('Product Two', 20)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://via.placeholder.com/200">
+            <h3>Product Three</h3>
+            <p class="price">30</p>
+           <button onclick="addToCart('Product Three', 30)">Add to Cart</button>
+        </div>
+
+        </div>
+
+    </div> <!-- .container.center-stage -->
+
+        <!-- كود JavaScript -->
+   <script>
+function updateCartDisplay() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const countEl = document.getElementById('count');
+    const totalEl = document.getElementById('total');
+    if (countEl) countEl.textContent = cart.length;
+    const total = cart.reduce((sum, item) => sum + Number(item.price || 0), 0);
+    if (totalEl) totalEl.textContent = total;
+}
+
+function addToCart(name, price) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart.push({ name: name, price: price });
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartDisplay();
+    // تمت إزالة التنبيه المنبثق (alert) لعدم حجب تجربة المستخدم
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateCartDisplay();
+    // عرض اسم المستخدم إذا أتت بيانات التسجيل من index.html
+    try {
+        const reg = JSON.parse(localStorage.getItem('registration') || 'null');
+        const greetEl = document.getElementById('greeting');
+        if (greetEl) {
+            if (reg && reg.username) {
+                greetEl.textContent = `مرحبًا، ${reg.username}`;
+            } else {
+                greetEl.textContent = 'مرحبًا بك في متجرنا';
+            }
+        }
+    } catch (e) {
+        // silently ignore
+    }
+
+    // Logout handler: يمسح بيانات التسجيل والسلة ثم يرجع لصفحة التسجيل
+    const logoutBtn = document.getElementById('logout');
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            try { localStorage.removeItem('registration'); } catch (e) {}
+            try { localStorage.removeItem('cart'); } catch (e) {}
+            window.location.href = 'index.html';
+        });
+    }
+});
+</script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #baa5a5;
+            margin: 0;
+            padding: 15px;
+        }
+    </style>
+    <button>Pay with PayPal</button>
+    <button onclick="checkout()">Checkout</button>
+    <script>
+function checkout() {
+    alert("تم استلام طلبك بنجاح ✅\nسنتواصل معك قريبًا");
+    localStorage.removeItem("cart");
+    window.location.href = "home.html";
+}
+</script>
+</body>
+</html>

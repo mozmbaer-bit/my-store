@@ -1,0 +1,142 @@
+/* Modern, clean global styles for a professional look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --accent: #2563eb; /* blue */
+  --accent-2: #10b981; /* green */
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(16,24,40,0.08);
+}
+
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: linear-gradient(180deg, #f3f5f9 0%, var(--bg) 100%);
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.container {
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 24px;
+}
+
+.header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:24px;
+}
+.logo { font-weight:700; font-size:20px; color:var(--accent); }
+.nav { display:flex; gap:12px; align-items:center; }
+.nav a { color:var(--muted); text-decoration:none; padding:8px 12px; border-radius:8px; }
+.nav a:hover { background:rgba(37,99,235,0.06); color:var(--accent); }
+
+/* Form styles */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+form.register {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+form.register h1 { margin: 0 0 4px 0; font-size:24px; }
+form.register p.lead { margin:0; color:var(--muted); }
+
+label { font-weight:600; font-size:13px; color:#111827; }
+input[type="text"], input[type="email"], input[type="password"], select, textarea {
+  width:100%;
+  padding:12px 14px;
+  border:1px solid #898c92;
+  border-radius:10px;
+  background: #fbfdff;
+  outline: none;
+  transition: box-shadow .18s, border-color .12s;
+}
+input:focus, select:focus, textarea:focus { border-color:var(--accent); box-shadow: 0 6px 18px rgba(37,99,235,0.06); }
+
+.row { display:flex; gap:12px; }
+.row .col { flex:1; }
+
+.actions { display:flex; gap:12px; align-items:center; margin-top:6px; }
+button.btn, input[type="submit"].btn {
+  appearance:none; border:0; cursor:pointer; padding:10px 16px; border-radius:10px; font-weight:600;
+}
+.btn-primary { background:var(--accent); color:white; }
+.btn-ghost { background:transparent; color:var(--muted); border:1px solid transparent; }
+.btn-danger { background:#ef4444; color:white; }
+.btn:focus { box-shadow: 0 8px 30px rgba(37,99,235,0.12); }
+
+/* Products grid (keeps existing markup compatible) */
+.products { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; margin-top:28px; }
+.product { width:220px; background:var(--card); border-radius:12px; padding:14px; text-align:center; box-shadow:var(--shadow); transition:transform .22s; }
+.product img { width:100%; border-radius:8px; }
+.product h3 { margin:12px 0 6px 0; font-size:16px; }
+.price { color:var(--accent-2); font-weight:700; margin-bottom:10px; }
+.product button { width:100%; padding:10px; border-radius:10px; background:var(--accent); color:#fff; border:0; cursor:pointer; }
+.product:hover { transform:translateY(-6px); }
+
+/* Cart badge */
+.cart { display:inline-block; background:#0b1220; color:#fff; padding:8px 12px; border-radius:999px; font-weight:600; }
+
+/* Responsive */
+@media (max-width:720px) {
+  .container { padding:16px; margin:18px auto; }
+  .products { gap:12px; }
+  .product { width:48%; }
+  form.register { padding:0; }
+}
+
+@media (max-width:420px) {
+  .product { width:100%; }
+}   
+
+/* small utilities */
+.muted { color:var(--muted); font-size:13px; }
+.center { text-align:center; }
+
+/* Center stage: used to center title and products vertically/horizontally */
+.center-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 60vh;
+  padding: 20px;
+}
+.center-stage h1 {
+  font-size: 28px;
+  margin: 0;
+}   
+.center-stage .products {
+  justify-content: center;
+}   
+/* Cart page styles */
+.cart-page {    
+  max-width: 800px;    
+  margin: 0 auto;    
+  padding: 20px;    
+}
+.cart-page h1 {    
+  font-size: 28px;    
+  margin-bottom: 20px;    
+}
+
+
+
